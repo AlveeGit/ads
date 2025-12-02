@@ -1,0 +1,198 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+Build a full-stack, modular, scalable React 18+ web application with light/dark mode UI, using the following detailed specs. The project includes two separate interfaces: one for Admin and one for Advertiser. It must support authenticated API requests via API Gateway, with role-based access using Firebase Auth, and simulate a preview rendering for tablet view based on current campaign rules.
+
+🌐 Web Frontend (Admin & Advertiser Portal)
+⚙️ Core Tech Stack:
+Framework: React 18+
+
+Routing: React Router DOM (with lazy loading + nested routes)
+
+Forms: Formik + Yup for validation
+
+UI: Tailwind CSS for layout & theming + ShadCN for reusable components
+
+Charts: Recharts (or Chart.js)
+
+i18n: react-i18next with full Arabic/English RTL/LTR support
+
+Auth: Firebase SDK (email/password login, token decoding, role-based routing with claims)
+
+State Management: React Query (for server state) + Context API (for UI state)
+
+Dark/Light Mode Toggle with localStorage persistence
+
+🗂️ Project Structure:
+/src
+
+/components: Reusable UI components
+
+/layouts: Shared layouts (adminLayout, advertiserLayout)
+
+/pages: Route pages (admin, advertiser, auth)
+
+/routes: Route definitions + guards
+
+/contexts: Auth & Theme context
+
+/hooks: Custom hooks (useAuth, useTheme, useRoleCheck)
+
+/i18n: Language JSON files + i18n setup
+
+/services: Firebase setup, API service abstraction (axios + interceptors)
+
+/utils: Helpers (formatDate, permissionCheck, etc.)
+
+🔐 Authentication:
+Use Firebase Authentication (email/password)
+
+Decode Firebase ID token to get role claims (admin, advertiser)
+
+Implement role-based protected routes
+
+Store tokens securely in memory or HttpOnly cookie (for token refresh via backend)
+
+🌗 UI Features:
+Toggle Light/Dark Mode (Tailwind-based)
+
+Fully responsive design (mobile, tablet, desktop)
+
+RTL support for Arabic (based on selected language)
+
+📊 Advertiser Panel:
+Login via Firebase (role: advertiser)
+
+Campaign Creation & Management:
+
+Create new campaigns with fields:
+
+Name, Targeting Rules (geo, language, vehicle type, time), Budget, Duration
+
+Upload Media (get pre-signed S3 URL)
+
+Campaign status lifecycle: draft → pending_approval → approved → live → expired
+
+Media Upload Module:
+
+Upload image/video
+
+Secure upload using pre-signed S3 URL
+
+Confirm metadata before submission
+
+Analytics/Reporting Dashboard:
+
+Charts showing Impressions and CTR by campaign/date
+
+QR Code Manager:
+
+Generate and preview system shortlinks for uploaded QR redirects
+
+Tablet Preview Renderer:
+
+Simulate campaign rendering view based on rules (time, geo, device)
+
+Responsive design view (tablet size only)
+
+🛠️ Admin Panel:
+Login via Firebase (role: admin)
+
+Admin Dashboard:
+
+Realtime KPIs, system alerts, tenant overview
+
+System status monitor
+
+Campaign Management:
+
+List all pending campaigns
+
+Approve/Reject campaigns
+
+Reassign campaign owners
+
+Media Moderation:
+
+Approve/Reject AI-flagged or reported media
+
+Batch cleanup media
+
+User & Device Management:
+
+Freeze/Unfreeze users
+
+View advertiser history/fraud trail
+
+Incentive Settings:
+
+Manage bonus logic (rides, referrals, trivia)
+
+Preview bonus outcomes
+
+Audit & Notes:
+
+View audit logs per entity
+
+Add internal notes/comments
+
+Compliance Panel:
+
+GDPR consent audit, override requests
+
+Consent log viewer
+
+System Configuration:
+
+Manage tenant/zone-based settings
+
+Feature toggles per region
+
+Monitoring & Fraud:
+
+AI-driven override logic
+
+Device health logs
+
+Testing & QA:
+
+Trigger test simulations (rides, impressions, bonuses)
+
+Utilities Panel:
+
+Predefined workflow templates
+
+Notification Center for actionable events
+
+🔗 API Communication:
+All frontend actions must send authenticated requests to API Gateway
+
+Use Axios with interceptors to attach token headers
+
+Handle token refresh & auth expiration globally
+
+📥 Simulation Preview Request:
+Trigger simulation preview API
+
+Render tablet-sized preview using current rules
+
+Display media + campaign logic simulation (impressions preview)
+
+🧪 Testing:
+Setup unit tests with Jest + React Testing Library
+
+Integration tests for form flows (Formik), API responses, and route guards
+
+✅ Deployment & Optimization:
+Use Vite or Create React App with code splitting
+
+Setup route-based code lazy loading
+
+Environment variables via .env for API endpoints and Firebase config
+
+Ensure SEO tags for public pages (meta title, description, social sharing)
+
+
+Lighthouse optimization (100% score target for accessibility and performance)

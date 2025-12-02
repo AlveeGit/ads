@@ -1,0 +1,310 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+Campaign Management	
+Campaign Management Functionality	As an admin, I want to manage campaign functionalities
+Design campaign list UI table layout	Basic layout structure using ShadCN components with sorting headers
+Implement table loading, empty, and error states	Show skeleton on load, 'no data' placeholder, and API errors
+Integrate campaign list fetch API	Call API, map data, and bind to table
+Centralized error & toast handling for campaign list	Use toast for global feedback, handle 401/500
+UI design for filter dropdown and date pickers	ShadCN dropdown + date range picker layout
+Implement filter state and handlers	Connect UI filters to state (e.g., useState/useForm)
+Apply filters to campaign list API call	Modify API call on filter change
+Design pagination component	Use ShadCN pagination or custom if needed
+Integrate pagination logic in API call	Append page/limit to query and update view
+Maintain pagination state across filters/search	Combine pagination with filters seamlessly
+UI layout for campaign detail view	Modal or page layout with sections (overview, assets, etc.)
+Fetch single campaign data	Call campaign detail API and store result
+Error and loading handling for detail view	Show spinner, empty states, and error message
+Design approval confirmation modal	Simple modal with approve CTA
+Handle approve API integration	Call approval endpoint with campaign ID
+Post-approve UI state update	Toast success, refresh list, close modal
+Design rejection modal with reason input	Include text area for rejection reason
+Validate input for rejection reason	Disallow empty or too short input
+Call reject API with reason	POST to API with campaign ID + reason
+Handle post-rejection states	Show toast, refresh list, close modal
+	
+	
+	
+	
+	
+Media Moderation	
+Media Moderation Functionality	As an admin, I want to manage media moderation features
+Design flagged media table UI	Table layout using ShadCN with flagged indicator
+Fetch flagged media list API	Call API to fetch all flagged media and bind to table
+Handle loading, empty, and error states	Add skeleton, no-data message, and toast for error
+Design media preview modal	Modal UI with image/video preview capabilities
+Integrate preview rendering	Render media types (images, videos) correctly inside modal
+Handle preview accessibility + errors	Ensure keyboard nav, alt text, and handle media load failure
+Design metadata popup layout	Popup or side panel with fields like uploader, timestamps
+Fetch and bind media metadata	API call to retrieve media metadata
+Handle metadata popup UX	Loading state and error handling for popup
+Design approval confirmation modal	Simple modal asking confirmation to approve media
+Integrate approve media API	Call approve endpoint with media ID
+Update UI and state post-approval	Close modal, refresh list, show success toast
+Design reject modal with reason input	Text area for rejection reason, confirm CTA
+Validate rejection input	Ensure reason is not empty or invalid
+Call reject media API with reason	POST request with media ID + reason
+Post-rejection UI feedback	Show toast, close modal, refresh media list
+	
+	
+	
+	
+	
+User Management	
+Fetch and render user list	As an admin, I want to fetch and view the user list
+Setup API client for user list endpoint	Initialize Axios/RTK Query with correct URL and auth headers
+Create function to fetch user list from API	Create reusable function/service to fetch user list
+Validate API response schema	Add Zod/Yup validation or type guards for the response
+Render user list table UI	As an admin, I want to see user data in a styled table
+Design user list table layout	Basic UI skeleton using table or datagrid component
+Map API response to table rows	Populate table with data from the fetch call
+Add sortable column headers	Enable sorting for Name, Role, etc.
+Style table with badges, hover, empty state	Add Tailwind/ShadCN styles, badges, no-data state
+Add user table filters	As an admin, I want to filter users by role and date
+Add role filter dropdown	Implement role-based filtering logic and UI
+Add date range filter	Implement a date range picker to filter users
+Enhance user list UX	As an admin, I want helpful states and persistent filters
+Handle empty/loading/error state	Implement skeleton loaders and error messages
+Persist pagination & filters in URL	Use React Router or search params to persist filters
+User detail management	As an admin, I want to view and update user details
+View single user details (UI + fetch)	Display drawer/modal for individual user info
+Update user info form UI	Create UI for editable user details
+Submit updated user info	Handle PUT request for updating user
+Delete user (confirmation + API)	Implement confirmation dialog and delete action
+	
+	
+	
+	
+Role Management	Admin panel functionality for managing user roles and permissions
+Role CRUD and permissions	As an admin, I want to create, edit, and view roles
+Design create role form UI	Layout form fields with role name and permission selectors
+Implement permission schema and validation	Use Zod/Yup schema for permission structure validation
+Integrate create role API (POST)	Send role data via POST request on form submit
+Handle create role form UX (loading, errors, success)	Show spinner, toast, and reset or redirect on success
+Create edit role UI with pre-filled data	Fetch existing role info and render in form
+Bind role data to form and validate changes	Map fetched data to inputs and validate with schema
+Submit updated role permissions to API	Send PUT/PATCH request to update permissions
+Handle edit role response states	Toast on success/failure and optionally reload role data
+Design role change logs table UI	Table layout with columns for user, time, change summary
+Fetch role change log data from API	GET request for logs endpoint with role ID
+Render logs and handle empty/error state	Show fallback UI for no logs and handle API errors
+	
+	
+	
+	
+Dashboard	Admin panel dashboard for viewing platform stats and alerts
+Dashboard Functionality	As an admin, I want to manage dashboard features
+Setup API client for dashboard stats	Configure Axios/RTK Query to fetch campaign/user/system stats
+Define types and validation schema	Create TypeScript interfaces and Zod/Yup schema for response
+Create reusable KPI card component	Design KPI card with title, number, delta and icon
+Render dashboard cards using KPI component	Map API stats to KPI cards and display in grid
+Render system alerts with visual indicators	Use color-coded badges/icons for error/warning/info alerts
+Fetch multi-tenant aggregated stats	Fetch and render totals for all tenants (if superadmin)
+Display multi-tenant data in cards/grid	Render multi-tenant info using existing components
+Implement auto-refresh with interval polling	Set interval to refresh data every X seconds/minutes
+Handle loading and error states	Show spinners, fallback messages, and error toasts
+Handle empty and partial data cases	Show 'No data available' or placeholders as needed
+	
+	
+	
+	
+Moderation	Admin panel functionality to moderate drivers and advertisers
+Moderation Functionality	As an admin, I want to manage moderation features
+Design freeze/unfreeze driver UI	Button or toggle in driver table/card with state indication
+Integrate freeze/unfreeze driver API	POST/PATCH request to toggle freeze state for a driver
+Handle response and update UI	Toast on success/failure and update local UI state
+Design freeze/unfreeze advertiser UI	Button or toggle in advertiser table/card with state indication
+Integrate freeze/unfreeze advertiser API	POST/PATCH request to toggle freeze state for an advertiser
+Handle response and update advertiser UI	Toast on success/failure and update local UI state
+	
+	
+	
+	
+Bonus Settings	Admin panel functionality to manage bonus rule configurations and simulate bonuses
+Bonus Settings Functionality	As an admin, I want to manage bonus settings features
+Fetch current bonus configuration	API call to get current bonus settings and store in state
+Render bonus configuration UI	Display current configuration in read-only form or summary
+Design bonus rule editor with tab schema	Create tabbed interface for different rule types
+Bind rule data to tabbed form fields	Dynamically render and control tab form values
+Implement rule type toggles (ride/trivia/referral)	Add toggle/switch UI to select active rule set
+Bind toggle selection to rule schema	Conditionally render schema based on selected type
+Add validation for rule fields	Use Zod/Yup to enforce required/min/max/format
+Show field-level validation errors	Integrate error messages and disabled submit when invalid
+Submit updated bonus rule	POST or PUT API call with updated rule data
+Handle rule update response (toast/state)	Toast on success/failure, reload if needed
+Design bonus simulator input section	Form with user ID, campaign, and date range
+Implement simulate button and validation	Validate inputs and trigger simulation call
+Render simulated bonus output UI	Display computed bonus summary, charts/tables
+Handle empty/error/success simulation states	Show error message, loading spinner, or results
+	
+	
+	
+	
+Audit	Admin panel functionality for audit trails and system event visibility
+Audit Functionality	As an admin, I want to manage audit features
+Setup API client for audit log fetch	Configure Axios/RTK Query for audit endpoint with auth headers
+Group audit logs by entity on fetch	Transform API response into grouped format for display
+Handle fetch state (loading, error, empty)	Show loader, toast, or fallback message accordingly
+Design audit event timeline UI	Timeline layout using vertical cards, badges, timestamps
+Render timeline from grouped logs	Loop and render each audit event with context info
+Style timeline and interaction feedback	Hover/click effect, color codes for actions
+Add actor filter dropdown	Filter audit logs by user (actor) with debounce search
+Add action type filter select	Dropdown with action types (create, delete, update, etc.)
+Add time range picker	Date range picker with quick presets (Today, Last 7 days)
+	
+	
+	
+	
+Notes	Admin panel feature for managing shared notes per user or campaign
+Notes Functionality	As an admin, I want to manage notes features
+Setup API integration for fetching shared notes	Create API client or hook to fetch notes per campaign/user
+Transform and store notes data by entity	Normalize note structure and group by user/campaign
+Handle loading and error states for notes	Show spinner, toast, or fallback when no notes found
+Design note viewer inside entity drawer	Scrollable section with note list, timestamps, and user
+Render note list with styled cards	Render note items with author, date, and content
+Add note parsing and safe rendering	Sanitize and render markdown/HTML safely
+Design create note input and submit UI	Input field (textarea) + submit button in drawer footer
+Validate note content on create	Ensure content is not empty, limit to N characters
+Submit new note to API	POST note with associated campaign/user ID
+Handle submit response and update UI	Clear input, show success toast, refresh list
+	
+	
+	
+	
+Summary	Description
+Consent Management	Admin panel functionality for GDPR consent overrides and tracking
+Consent Management Functionality	As an admin, I want to manage consent management features
+Design GDPR override UI for user	Form with toggle/switch and confirmation dialog
+Submit GDPR override to API	POST/PATCH request with override action and user ID
+Handle override response + update UI	Success/failure toast, state refresh, error handling
+Setup API for fetching consent overrides	GET API for override list with filters/search params
+Render searchable override list UI	Table or list with search, filters, and pagination
+Handle search and filter interactions	Debounced input and URL query param sync
+Design dual-approval UI with approver status	Display pending/approved state with action buttons
+Integrate dual-approval step API	Submit approval/rejection for override as second approver
+Handle dual-approval logic on UI	Disable controls, reflect real-time state, notify outcome
+Capture impersonation details in override action	Log acting admin, target user, timestamp in audit payload
+Render impersonation meta in audit logs	Display admin action context (who did what and when)
+	
+	
+	
+	
+Notification Center	Admin panel functionality for displaying and managing system notifications
+Notification Center Functionality	As an admin, I want to manage notification center features
+Setup API integration to fetch notifications	GET request to retrieve list of admin notifications
+Design notifications table UI	Basic table layout with columns like title, type, date
+Render notifications in table with pagination	Map API data to rows with pagination logic
+Add read/unread indicator in table row	Visual marker (dot/badge) for unread state
+Trigger mark-as-read API on click	PATCH or POST call to update notification read state
+Update UI on read action	Remove unread indicator and show confirmation toast
+	
+	
+	
+	
+Action Templates	Admin panel functionality for creating and applying reusable quick actions
+Action Templates Functionality	As an admin, I want to manage action templates features
+Design action template creation form UI	Form with fields like name, target entity, action type
+Validate action template fields	Ensure name is required, action type is valid, etc.
+Integrate API for creating new template	POST API call to create new action template
+Handle creation success/failure state	Toast, clear form or navigate away on success
+Design dropdown or selector UI for templates	Dropdown showing saved templates for selection
+Trigger apply-template API call	Send template ID and target entity to apply the action
+Show result of applied template	Toast, badge or inline update showing success/failure
+	
+	
+	
+	
+Admin Management	Admin panel feature for managing admin invitations, roles, and region scopes
+Admin Management Functionality	As an admin, I want to manage admin management features
+Design admin invite form UI	Input field for email with submit button and modal/popup
+Validate email input (format, required)	Use Yup/Zod to validate email format and show error
+Submit admin invite to API	POST request with email and optional metadata
+Handle invite response + UI feedback	Toast notification and reset/disable form on success
+Fetch invite token and metadata	Extract token from URL and validate via API
+Handle invalid/expired invite cases	Show error message or fallback page if token fails
+Render pre-filled signup form for invited admin	Populate email and required fields with invite data
+Add role select dropdown to invite/signup form	Dropdown for predefined admin roles
+Validate selected role	Ensure role is chosen and enforce rules (e.g., SuperAdmin restrictions)
+Send selected role in invite/signup request	Include role in API payload for invite or create
+Add region selector (dropdown or multiselect)	UI component for selecting one or more regions
+Bind selected regions to form state	Track and validate regions in form state
+Submit region info with role/invite request	Send selected regions in POST/PUT request
+	
+	
+	
+	
+Tenant Settings	Admin panel functionality for viewing and updating tenant-level configuration
+Tenant Settings Functionality	As an admin, I want to manage tenant settings features
+Setup API call to fetch tenant config	Fetch region, language, and feature flags from backend
+Render tenant config viewer UI	Display read-only UI with region, language, and features
+Style tenant config viewer with icons/badges	Add feature toggle indicators, visual separation
+Handle loading/error/empty config states	Fallback or error display if config fails to load
+Design tenant info update form	Editable fields for name, currency, timezone
+Validate tenant info form fields	Ensure required fields and valid formats (currency/timezone)
+Submit updated tenant info to API	POST/PUT request with updated values
+Handle update response and show feedback	Toast notification and optimistic UI update
+	
+	
+	
+	
+System Config	Admin panel functionality for editing system-level feature flags
+System Config Functionality	As an admin, I want to manage system config features
+Design feature flag toggle UI	Switches or checkboxes to enable/disable features
+Bind feature flag UI to form state	Track changes and allow save/reset actions
+Validate feature flag payload before save	Ensure correct types and structure for backend schema
+Submit updated feature flags to API	Send PUT/PATCH request with tenant/region flags
+Handle save response and error states	Show toast, rollback on failure, success indicator
+	
+	
+	
+	
+GDPR Logs	Admin panel functionality for viewing consent logs and fallback rules
+GDPR Logs Functionality	As an admin, I want to manage gdpr logs features
+Setup API to fetch consent logs	GET logs by user/device ID with pagination
+Render consent logs table UI	Display timestamp, action, device/user details
+Add filters for date/user/device	Filter UI and API param binding for specific logs
+Fetch fallback rules config from API	GET fallback rules that triggered for user/device
+Display fallback rule info with context	Card or expandable UI with rule type, scope, reason
+Handle empty/no rule cases	Show message when no fallback rules are applied
+	
+	
+	
+	
+GeoZones	Admin panel functionality for managing geographic zones and GDPR mappings
+GeoZones Functionality	As an admin, I want to manage geozones features
+Setup API to fetch geozone and GDPR status	GET endpoint with region-level status and zone info
+Render zone list UI with GDPR indicators	Table or card list with color-coded GDPR compliance
+Add filters/search by region or zone	Filter bar or dropdown to narrow zones by area
+Design hierarchical selector for continent > region > country	Tree, collapsible or grouped select with 3 levels
+Bind selected area to state and fetch logic	Use selected grouping to filter data and call API
+Display grouped UI with nested data	Render nested structure visually (continent > region > countries)
+	
+	
+	
+	
+Device Health	Admin panel functionality for viewing device health logs and exporting them
+Device Health Functionality	As an admin, I want to manage device health features
+Add export CSV button to device logs section	UI button with download icon placed above table
+Transform device logs into CSV format	Format battery, crash, and storage logs for CSV
+Trigger download with proper filename and MIME	Download file as CSV with time-based naming
+Setup API integration to fetch device logs	GET logs including battery, crash, and storage history
+Render device logs table UI	Columns for timestamp, battery %, crash error, storage usage
+Add filters for date range and log type	Dropdown or tabs for filtering by crash/battery/storage
+	
+	
+	
+	
+QA Simulation	Admin panel functionality for simulating test events like ride, impression, and bonus flows
+QA Simulation Functionality	As an admin, I want to manage qa simulation features
+Design UI to trigger test events	Dropdown/select for ride/impression/bonus with trigger button
+Add validation for required test parameters	Ensure all fields needed for test execution are filled
+Send test trigger request to API	POST request with event type and metadata to backend
+Handle trigger response and show result	Display success or failure with toast/log entry
+Add test_mode toggle switch UI	Allow admin to mark test as dry-run vs. live-simulated
+Bind test_mode to test trigger payload	Include boolean flag in API request body
+Conditionally show UI warnings for dry-run	Display info banner if dry-run mode is selected
+
+Handle test_mode in response handling	Interpret API results differently for dry-run scenarios
